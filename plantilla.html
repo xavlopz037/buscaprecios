@@ -32,7 +32,7 @@ h2 span{font:500 14px "Fira Sans";text-transform:none;color:var(--mut);letter-sp
 .bar{height:12px;border-radius:8px;background:#f0ece0;overflow:hidden}.bar i{display:block;height:100%;border-radius:8px}
 .rk .v{font-weight:700;font-size:13px;white-space:nowrap}.rk .v small{font-weight:500;color:var(--mut)}
 .note{font-size:12.5px;color:var(--mut);margin-top:10px}
-.dest{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.dest{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .dc{background:var(--y2);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:3px;cursor:pointer;border:2px solid transparent}
 .dc:hover{border-color:var(--y)}.dc .pn{font-weight:700;font-size:13.5px;line-height:1.2}
 .dc .big{font:400 26px Anton;color:var(--r);line-height:1}.dc .sm{font-size:12px;color:var(--n2)}
@@ -65,7 +65,18 @@ h2 span{font:500 14px "Fira Sans";text-transform:none;color:var(--mut);letter-sp
 .pill.best{background:var(--g2);border-color:var(--g)}.pill.best .pp{color:#0b7a3b}
 .pill .tag{position:absolute;top:-8px;right:6px;background:var(--r);color:#fff;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 5px}
 .pill .tr{font-size:11px;font-weight:700}.up{color:var(--r)}.dn{color:var(--g)}
+.pill .un{font-size:11px;color:var(--mut)}.pill.old{background:#f7f5ef}.pill.old .pp{color:var(--mut)}
 .pill.na{opacity:.5;border-style:dashed;justify-content:center}.pill.na .pp{font-size:13px;font-weight:600;color:var(--mut)}
+.promos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pm{border-radius:14px;padding:11px 13px;background:#f6f3ea;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center}
+.pm.today{background:var(--y2);outline:2px solid var(--y)}
+.pm .pc{font:400 34px Anton;color:var(--r);grid-row:span 3;line-height:1}
+.pm .ps{font-weight:800;display:flex;align-items:center;gap:6px}.pm .ps i{width:9px;height:9px;border-radius:50%}
+.pm .pd{font-size:13px}.pm .pt{font-size:12px;color:var(--mut)}
+.pm .hoy{background:var(--g);color:#fff;font-size:10.5px;border-radius:6px;padding:1px 6px;font-weight:800}
+.ig{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+.ig a{flex:none;background:#fff;border-radius:14px;padding:8px;text-align:center;font-size:12.5px;font-weight:700;box-shadow:0 1px 0 var(--line)}
+.ig img{display:block;height:260px;border-radius:8px;margin-bottom:6px;background:#eee}
 .empty{text-align:center;color:var(--mut);padding:40px 0}
 .fab{position:fixed;right:16px;bottom:16px;z-index:30;border:0;background:var(--n);color:#fff;border-radius:99px;padding:13px 18px;font-weight:800;box-shadow:0 8px 24px rgba(11,42,92,.35);display:flex;gap:8px;align-items:center}
 .fab b{background:var(--y);color:var(--n);border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
@@ -117,6 +128,17 @@ footer details{margin-top:10px}footer pre{white-space:pre-wrap;font-size:11.5px}
     </section>
   </div>
 
+  <section id="promos-sec" style="display:none">
+    <h2>Promos bancarias <span id="hoy-lbl"></span></h2>
+    <div class="box"><div class="promos" id="promos"></div>
+      <div class="note">Reintegros con tarjeta o billetera, aparte de los precios de góndola. Chequeá topes y condiciones en tu banco antes de comprar.</div></div>
+  </section>
+
+  <section id="ig-sec">
+    <h2>Para Instagram <span>se generan solas cada mañana</span></h2>
+    <div class="ig" id="ig"></div>
+  </section>
+
   <h2 id="lista">Todos los precios <span id="cnt"></span></h2>
   <div class="bar-tools">
     <div class="search">
@@ -145,14 +167,14 @@ footer details{margin-top:10px}footer pre{white-space:pre-wrap;font-size:11.5px}
 
 <footer><div class="wrap">
   <b>Cómo funciona:</b> todos los días se consultan las tiendas online de cada supermercado y se compara el mismo producto (misma marca y tamaño).
-  Los precios de <b>La Anónima</b> son de su sucursal online de Neuquén. Los de <b>Carrefour, ChangoMás, Jumbo, Vea y Disco</b> son de sus tiendas online nacionales y pueden variar en las sucursales del Valle.
-  No incluyen descuentos con tarjeta o billeteras. Tocá un precio para ver el producto en la web del súper.
+  Los precios de <b>La Anónima</b> son de su sucursal online de Neuquén. Los de <b>Coto, Carrefour, ChangoMás, Jumbo, Vea y Disco</b> son de sus tiendas online nacionales y pueden variar en las sucursales del Valle.
+  No incluyen descuentos con tarjeta o billeteras (esos están en Promos bancarias). Si un súper no respondió, se muestra su último precio conocido en gris, con la fecha. Tocá un precio para ver el producto en la web del súper.
   <div id="errs"></div>
 </div></footer>
 
 <script>
 const D = /*DATOS*/null;
-const COL = {"La Anónima":"#2a5bd7","Carrefour":"#0ea5e9","ChangoMás":"#16a34a","Jumbo":"#84cc16","Vea":"#dc2626","Disco":"#db2777"};
+const COL = {"La Anónima":"#2a5bd7","Coto":"#c2410c","Carrefour":"#0ea5e9","ChangoMás":"#16a34a","Jumbo":"#84cc16","Vea":"#dc2626","Disco":"#db2777"};
 const $ = s => document.querySelector(s);
 const money = v => "$" + Math.round(v).toLocaleString("es-AR");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -161,9 +183,17 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
                 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} } };
 
 const T = D.tiendas, P = D.productos;
+function unit(p, precio) {
+  const m = /^([\d.]+)(kg|g|ml|u)$/.exec(p.t || ""); if (!m) return "";
+  let q = parseFloat(m[1]), u = m[2];
+  if (u === "u") return q > 1 ? `${money(precio / q)} c/u` : "";
+  if (u === "kg") q *= 1000;
+  const base = (u === "ml") ? "L" : "kg", per = precio / q * 1000;
+  return q === 1000 ? "" : `${money(per)}/${base}`;
+}
 P.forEach((p, i) => {
   p.i = i;
-  const v = Object.entries(p.s).map(([t, r]) => [t, r.p]).sort((a, b) => a[1] - b[1]);
+  const v = Object.entries(p.s).filter(([t, r]) => !r.f).map(([t, r]) => [t, r.p]).sort((a, b) => a[1] - b[1]);
   p.min = v.length ? v[0][1] : null; p.max = v.length ? v[v.length - 1][1] : null;
   p.best = v.length ? v[0][0] : null; p.n_s = v.length;
   p.gap = v.length > 1 ? p.max - p.min : 0; p.gapPct = v.length > 1 ? (p.max - p.min) / p.max : 0;
@@ -183,7 +213,7 @@ $("#stats").innerHTML = [[P.length, "productos"], [T.length, "supermercados"], [
 // ---- ranking
 function ranking() {
   const acc = {}; T.forEach(t => acc[t] = { s: 0, n: 0, w: 0 });
-  P.filter(p => p.n_s >= 3).forEach(p => Object.entries(p.s).forEach(([t, r]) => {
+  P.filter(p => p.n_s >= 3).forEach(p => Object.entries(p.s).filter(([t, r]) => !r.f).forEach(([t, r]) => {
     acc[t].s += r.p / p.min - 1; acc[t].n++; if (t === p.best) acc[t].w++;
   }));
   const rows = T.filter(t => acc[t].n >= 5).map(t => ({ t, v: acc[t].s / acc[t].n, n: acc[t].n, w: acc[t].w })).sort((a, b) => a.v - b.v);
@@ -198,9 +228,9 @@ function destacados() {
   let items = [];
   if (st.dest === "gap") items = P.filter(p => p.n_s >= 3 && p.gapPct < 0.7).sort((a, b) => b.gapPct - a.gapPct).slice(0, 8)
     .map(p => ({ p, big: "-" + Math.round(p.gapPct * 100) + "%", sm: `${money(p.min)} en ${p.best} vs ${money(p.max)}` }));
-  if (st.dest === "off") { P.forEach(p => Object.entries(p.s).forEach(([t, r]) => { if (r.l > r.p * 1.01) items.push({ p, t, r, o: 1 - r.p / r.l }) }));
+  if (st.dest === "off") { P.forEach(p => Object.entries(p.s).forEach(([t, r]) => { if (!r.f && r.l > r.p * 1.01) items.push({ p, t, r, o: 1 - r.p / r.l }) }));
     items = items.sort((a, b) => b.o - a.o).slice(0, 8).map(x => ({ p: x.p, big: "-" + Math.round(x.o * 100) + "%", sm: `${money(x.r.p)} en ${x.t} (antes ${money(x.r.l)})` })); }
-  if (st.dest === "down") { P.forEach(p => Object.entries(p.s).forEach(([t, r]) => { if (r.a && r.p < r.a * 0.99) items.push({ p, t, r, o: 1 - r.p / r.a }) }));
+  if (st.dest === "down") { P.forEach(p => Object.entries(p.s).forEach(([t, r]) => { if (!r.f && r.a && r.p < r.a * 0.99) items.push({ p, t, r, o: 1 - r.p / r.a }) }));
     items = items.sort((a, b) => b.o - a.o).slice(0, 8).map(x => ({ p: x.p, big: "↓" + Math.round(x.o * 100) + "%", sm: `${x.t}: ${money(x.r.a)} → ${money(x.r.p)}` })); }
   $("#dest").innerHTML = items.map(x => `<div class="dc" data-go="${x.p.i}"><span class="pn">${esc(x.p.n)}</span><span class="big">${x.big}</span><span class="sm">${esc(x.sm)}</span></div>`).join("")
     || `<div class="note">${st.dest === "down" ? "Todavía no hay precios de días anteriores para comparar. Volvé mañana." : "Sin datos."}</div>`;
@@ -214,14 +244,16 @@ function chips() {
 
 function pills(p) {
   const vis = T.filter(t => !st.hidden.has(t));
-  const have = vis.filter(t => p.s[t]).sort((a, b) => p.s[a].p - p.s[b].p);
-  const mn = have.length ? p.s[have[0]].p : null;
+  const have = vis.filter(t => p.s[t]).sort((a, b) => (!!p.s[a].f - !!p.s[b].f) || p.s[a].p - p.s[b].p);
+  const mn = p.min;
   return have.map(t => {
     const r = p.s[t], off = r.l > r.p * 1.01 ? Math.round((1 - r.p / r.l) * 100) : 0;
-    const tr = r.a ? (r.p < r.a * 0.99 ? '<span class="tr dn">↓ bajó</span>' : r.p > r.a * 1.01 ? '<span class="tr up">↑ subió</span>' : "") : "";
-    return `<a class="pill ${r.p === mn && have.length > 1 ? "best" : ""}" href="${esc(r.u)}" target="_blank" rel="noopener" title="${esc(r.n)}">
+    const old = r.f ? `<span class="tr" style="color:var(--mut)">precio del ${r.f.slice(8)}/${r.f.slice(5,7)}</span>` : "";
+    const un = unit(p, r.p);
+    const tr = r.f ? "" : r.a ? (r.p < r.a * 0.99 ? '<span class="tr dn">↓ bajó</span>' : r.p > r.a * 1.01 ? '<span class="tr up">↑ subió</span>' : "") : "";
+    return `<a class="pill ${!r.f && r.p === mn && p.n_s > 1 ? "best" : ""} ${r.f ? "old" : ""}" href="${esc(r.u || "#")}" target="_blank" rel="noopener" title="${esc(r.n)}">
       ${off ? `<span class="tag">-${off}%</span>` : ""}<span class="sn"><i style="background:${COL[t]}"></i>${esc(t)}</span>
-      <span class="pp">${money(r.p)}</span>${tr}</a>`;
+      <span class="pp">${money(r.p)}</span>${un ? `<span class="un">${un}</span>` : ""}${tr}${old}</a>`;
   }).join("") + vis.filter(t => !p.s[t]).map(t => `<span class="pill na"><span class="sn"><i style="background:${COL[t]}"></i>${esc(t)}</span><span class="pp">No está</span></span>`).join("");
 }
 
@@ -280,7 +312,27 @@ $("#ord").addEventListener("change", e => { st.ord = e.target.value; render(); }
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("#drawer").classList.remove("on"); });
 
 if (D.errores && D.errores.length) $("#errs").innerHTML = `<details><summary>Avisos técnicos de esta actualización (${D.errores.length})</summary><pre>${esc(D.errores.join("\n"))}</pre></details>`;
-ranking(); destacados(); chips(); render(); renderCart();
+function promos() {
+  const ps = D.promos || []; if (!ps.length) return;
+  const dias = ["dom", "lun", "mar", "mie", "jue", "vie", "sab"];
+  const hoy = dias[new Date().getDay()];
+  const nom = { lun: "lunes", mar: "martes", mie: "miércoles", jue: "jueves", vie: "viernes", sab: "sábado", dom: "domingo", todos: "todos los días" };
+  const esHoy = p => p.dias === "todos" || p.dias.split("|").includes(hoy);
+  const txtDias = d => d === "todos" ? "Todos los días" : d.split("|").map(x => nom[x]).join(", ").replace(/, ([^,]*)$/, " y $1");
+  $("#hoy-lbl").textContent = "· hoy es " + nom[hoy];
+  $("#promos").innerHTML = [...ps].sort((a, b) => esHoy(b) - esHoy(a)).map(p => `<div class="pm ${esHoy(p) ? "today" : ""}">
+    <span class="pc">${esc(p.descuento)}</span>
+    <span class="ps"><i style="background:${COL[p.super] || "#999"}"></i>${esc(p.super)} ${esHoy(p) ? '<span class="hoy">HOY</span>' : ""}</span>
+    <span class="pd">${esc(p.medio)} · ${esc(txtDias(p.dias))}</span>
+    <span class="pt">Tope ${esc(p.tope)}${p.hasta ? " · hasta el " + p.hasta.slice(8) + "/" + p.hasta.slice(5, 7) : ""}${p.nota ? " · " + esc(p.nota) : ""}</span></div>`).join("");
+  $("#promos-sec").style.display = "";
+}
+function ig() {
+  const v = D.fecha;
+  const imgs = [["historia-ahorros.png", "Historia: top ahorros"], ["post-ranking.png", "Post: ranking"], ["historia-promos.png", "Historia: promos de hoy"], ["post-ahorros.png", "Post: top ahorros"]];
+  $("#ig").innerHTML = imgs.map(([f, t]) => `<a href="ig/${f}?v=${v}" download="${v}-${f}" target="_blank"><img src="ig/${f}?v=${v}" alt="${t}" loading="lazy" onerror="this.parentNode.remove();if(!document.querySelector('#ig a'))document.querySelector('#ig-sec').style.display='none'">${t}<br><small style="font-weight:500;color:var(--mut)">tocá para descargar</small></a>`).join("");
+}
+ranking(); destacados(); chips(); render(); renderCart(); promos(); ig();
 </script>
 </body>
 </html>

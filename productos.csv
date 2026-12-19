@@ -1,6 +1,8 @@
 categoria,producto,busqueda,debe_incluir,excluir,tamano
 Almacén,"Aceite de girasol Cañuelas 1,5 L",aceite girasol cañuelas,cañuelas|canuelas;girasol,mezcla|spray,1500ml
+Almacén,Aceite de girasol Cañuelas 900 ml,aceite girasol cañuelas,cañuelas|canuelas;girasol,mezcla|spray|aerosol,900ml
 Almacén,"Aceite de girasol Cocinero 1,5 L",aceite girasol cocinero,cocinero;girasol,mezcla|spray,1500ml
+Almacén,Aceite de girasol Cocinero 900 ml,aceite girasol cocinero,cocinero;girasol,mezcla|spray,900ml
 Almacén,"Aceite de girasol Natura 1,5 L",aceite girasol natura,natura;girasol,mezcla|rocio|spray,1500ml
 Almacén,Aceite de girasol Natura 900 ml,aceite girasol natura,natura;girasol,mezcla|rocio|spray,900ml
 Almacén,Aceite de oliva extra virgen Cocinero 500 ml,aceite oliva cocinero,cocinero;aceite;oliva;extra virgen,spray|aceto,500ml
@@ -22,9 +24,9 @@ Almacén,Fideos spaghetti Matarazzo 500 g,fideos matarazzo spaghetti,matarazzo;s
 Almacén,Fideos tirabuzón Lucchetti 500 g,fideos lucchetti tirabuzon,lucchetti;tirabuzon,integral|sin tacc|vegetales,500g
 Almacén,Harina Favorita 000 1 kg,harina favorita,favorita;000,0000|leudante|integral,1kg
 Almacén,Harina Pureza 000 1 kg,harina pureza,pureza;000,0000|leudante|integral,1kg
+Almacén,Harina Pureza 0000 1 kg,harina pureza 0000,pureza;0000,leudante|integral|pizza|pan,1kg
 Almacén,Harina leudante Blancaflor 1 kg,harina blancaflor,blancaflor,integral,1kg
 Almacén,Harina leudante Pureza 1 kg,harina pureza leudante,pureza;leudante,integral|bizcochuelo,1kg
-Almacén,Ketchup Hellmann's 250 g,ketchup hellmanns,hellmann;ketchup,picante,250g
 Almacén,Lentejas 400 g,lentejas,lenteja,quinoa|medallon|hamburguesa|sopa|guiso|lata,400g
 Almacén,Mayonesa Hellmann's clásica 237 g,mayonesa hellmanns,hellmann;mayonesa,liviana|light|mostaza,237g
 Almacén,Mermelada BC La Campagnola durazno 390 g,mermelada bc durazno,bc;durazno,,390g
@@ -43,7 +45,7 @@ Desayuno y merienda,Galletitas Chocolinas 170 g,chocolinas,chocolinas,blanco|bla
 Desayuno y merienda,Galletitas Criollitas 300 g,galletitas criollitas,criollitas,,300g
 Desayuno y merienda,Galletitas Oreo 118 g,galletitas oreo,oreo,golden|frutilla|chocolate|bts|pancake|banada|bañada|mini|sin gluten|dulce de leche|helado|alfajor,118g
 Desayuno y merienda,Galletitas Pepitos 119 g,galletitas pepitos,pepitos,alfajor|pack|x3|x 3,119g
-Desayuno y merienda,Leche en polvo La Serenísima entera 800 g,leche en polvo la serenisima,serenisima;polvo;entera,descremada,800g
+Desayuno y merienda,Leche en polvo La Serenísima entera 400 g,leche en polvo la serenisima,serenisima;polvo;entera,descremada|protein,400g
 Desayuno y merienda,Mate cocido Taragüí x 50,mate cocido taragui,taragui;cocido,,50u
 Desayuno y merienda,Té La Virginia x 50,te la virginia,virginia;te,verde|manzanilla|boldo|tilo|frutos|limon|cafe|mate cocido,50u
 Desayuno y merienda,Yerba Playadito 1 kg,yerba playadito,playadito,hierbas|despalada|compuesta,1kg
@@ -59,7 +61,6 @@ Lácteos y frescos,Leche La Serenísima entera 1 L,leche la serenisima entera,se
 Lácteos y frescos,Manteca La Serenísima 200 g,manteca la serenisima,serenisima;manteca,light|sin sal,200g
 Lácteos y frescos,Pan blanco Bimbo 580 g,pan blanco bimbo,bimbo;blanco,integral|pancho|hamburguesa|dulce|cero|horno|salvado,580g
 Lácteos y frescos,Papas McCain tradicionales 700 g,papas mc cain,mccain|mc cain;tradicional,air fryer|airfryer|familiar|horneable|noisette,700g
-Lácteos y frescos,Postre Serenito vainilla x 120 g,serenito vainilla,serenito;vainilla,pack|x 3|x3|x 6|x6|rocklets|chocolate|dulce de leche|chocobombas,120g
 Lácteos y frescos,Queso crema Casancrem clásico 290 g,casancrem,casancrem,light|finas hierbas|ciboulette|balance,290g
 Lácteos y frescos,Salchichas Vienissima x 6,salchichas vienissima,vienissima,,6u
 Lácteos y frescos,Yogur bebible La Serenísima frutilla 900 g,yogur bebible la serenisima frutilla,serenisima;bebible;frutilla,,900g
@@ -74,7 +75,6 @@ Bebidas,Cerveza Stella Artois lata 473 ml,stella artois lata,stella,noire|0.0|si
 Bebidas,"Coca-Cola Zero 1,75 L",coca cola zero,coca;zero,cafe|combo|sprite|original|pack,1750ml
 Bebidas,"Coca-Cola original 1,75 L",coca cola,coca;cola,zero|light|liviano|liviana|menos azucar|sin azucar|cafe|combo|sprite|fanta|pack,1750ml
 Bebidas,"Coca-Cola original 2,25 L",coca cola,coca;cola,zero|light|liviano|liviana|menos azucar|sin azucar|cafe|combo|sprite|fanta|pack,2250ml
-Bebidas,Energizante Speed 250 ml,speed energizante,speed,pack|x 6|x6|zero|unlimited,250ml
 Bebidas,"Fanta naranja 2,25 L",fanta naranja,fanta;naranja,zero,2250ml
 Bebidas,Fernet Branca 750 ml,fernet branca,branca;fernet,menta|pack|vaso|cola,750ml
 Bebidas,Jugo Cepita naranja 1 L,cepita naranja,cepita;naranja,zero|durazno|multifruta,1000ml
