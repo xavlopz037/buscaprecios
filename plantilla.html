@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ofertas del Valle · Precios de supermercados</title>
+<meta name="description" content="Comparador diario de precios de supermercados para Neuquén y el Alto Valle.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd23f;--y2:#fff4c7;--n:#0b2a5c;--n2:#16407f;--r:#e63946;--g:#12a150;--g2:#e3f7ea;--bg:#f6f3ea;--card:#fff;--line:#ece6d6;--mut:#6b7385}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.4 "Fira Sans",system-ui,sans-serif;background:var(--bg);color:var(--n)}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}
+header{background:var(--n);color:#fff;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:var(--y);opacity:.12}
+.top{display:flex;align-items:center;gap:14px;padding:22px 0 8px}
+.logo{font-family:Anton,sans-serif;font-size:34px;line-height:.9;letter-spacing:.5px;color:var(--y);text-transform:uppercase}
+.logo small{display:block;font:600 13px "Fira Sans";color:#fff;letter-spacing:0;text-transform:none;opacity:.85;margin-top:6px}
+.upd{margin-left:auto;text-align:right;font-size:13px;opacity:.9}.upd b{display:block;font-size:15px;color:var(--y)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;padding:10px 0 20px}
+.stat{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 12px;font-size:13px}.stat b{font-size:18px;color:var(--y);margin-right:4px}
+h2{font:400 26px Anton,sans-serif;text-transform:uppercase;letter-spacing:.3px;margin:26px 0 10px}
+h2 span{font:500 14px "Fira Sans";text-transform:none;color:var(--mut);letter-spacing:0;margin-left:6px}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:900px){.grid2{grid-template-columns:1.05fr 1fr}}
+.box{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 1px 0 var(--line)}
+.rank{display:grid;gap:9px}
+.rk{display:grid;grid-template-columns:22px 92px 1fr auto;align-items:center;gap:8px;font-size:14px}
+.rk .pos{font-weight:800;color:var(--mut)}.rk:first-child .pos{color:var(--g)}
+.bar{height:12px;border-radius:8px;background:#f0ece0;overflow:hidden}.bar i{display:block;height:100%;border-radius:8px}
+.rk .v{font-weight:700;font-size:13px;white-space:nowrap}.rk .v small{font-weight:500;color:var(--mut)}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px}
+.dest{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.dc{background:var(--y2);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:3px;cursor:pointer;border:2px solid transparent}
+.dc:hover{border-color:var(--y)}.dc .pn{font-weight:700;font-size:13.5px;line-height:1.2}
+.dc .big{font:400 26px Anton;color:var(--r);line-height:1}.dc .sm{font-size:12px;color:var(--n2)}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tab{border:0;background:#f0ece0;border-radius:99px;padding:6px 12px;font-weight:600;font-size:13px}.tab.on{background:var(--n);color:#fff}
+.bar-tools{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.search{display:flex;gap:8px}
+.search input{flex:1;min-width:0;border:2px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font:inherit;color:var(--n);outline:none}
+.search input:focus{border-color:var(--n)}
+.search select{border:2px solid var(--line);background:#fff;border-radius:12px;padding:0 10px;font:inherit;color:var(--n)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:2px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-weight:600;font-size:13px;white-space:nowrap}
+.chip.on{background:var(--n);border-color:var(--n);color:#fff}
+.chip.st{display:flex;align-items:center;gap:6px}.chip.st i{width:9px;height:9px;border-radius:50%}
+.chip.st.off{opacity:.45;text-decoration:line-through}
+.list{display:grid;gap:10px;padding:12px 0 40px}
+.cat-h{font:400 20px Anton;text-transform:uppercase;margin:14px 0 0;color:var(--n2)}
+.pr{background:#fff;border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:8px 12px;box-shadow:0 1px 0 var(--line)}
+.pr.flash{animation:fl 1.4s}@keyframes fl{0%,40%{box-shadow:0 0 0 3px var(--y)}}
+.pr .nm{font-weight:700;font-size:15.5px}.pr .ct{font-size:12px;color:var(--mut)}
+.side{display:flex;align-items:flex-start;gap:8px}
+.save{text-align:right;font-size:12px;color:var(--mut);line-height:1.15}.save b{display:block;font-size:15px;color:var(--g)}
+.add{border:0;width:36px;height:36px;border-radius:50%;background:var(--y);font-weight:800;font-size:20px;line-height:1;flex:none}
+.add.in{background:var(--n);color:var(--y)}
+.pills{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:flex;flex-direction:column;min-width:96px;border:1.5px solid var(--line);border-radius:12px;padding:6px 9px;position:relative;background:#fff}
+.pill:hover{border-color:var(--n)}
+.pill .sn{font-size:11.5px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:5px}.pill .sn i{width:8px;height:8px;border-radius:50%}
+.pill .pp{font-weight:800;font-size:16px}
+.pill.best{background:var(--g2);border-color:var(--g)}.pill.best .pp{color:#0b7a3b}
+.pill .tag{position:absolute;top:-8px;right:6px;background:var(--r);color:#fff;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 5px}
+.pill .tr{font-size:11px;font-weight:700}.up{color:var(--r)}.dn{color:var(--g)}
+.pill.na{opacity:.5;border-style:dashed;justify-content:center}.pill.na .pp{font-size:13px;font-weight:600;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;border:0;background:var(--n);color:#fff;border-radius:99px;padding:13px 18px;font-weight:800;box-shadow:0 8px 24px rgba(11,42,92,.35);display:flex;gap:8px;align-items:center}
+.fab b{background:var(--y);color:var(--n);border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.drawer{position:fixed;inset:0;z-index:40;display:none}.drawer.on{display:block}
+.drawer .bk{position:absolute;inset:0;background:rgba(11,42,92,.45)}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--bg);overflow:auto;padding:18px 16px 30px;box-shadow:-10px 0 30px rgba(0,0,0,.2)}
+.panel h3{font:400 26px Anton;text-transform:uppercase;margin:0 0 4px;display:flex;align-items:center}
+.panel h3 button{margin-left:auto;border:0;background:#fff;border-radius:50%;width:36px;height:36px;font-size:18px}
+.ci{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:14px}
+.ci .cn{flex:1}.ci button{border:0;background:#f0ece0;border-radius:8px;width:28px;height:28px;font-weight:800}
+.ci .q{min-width:22px;text-align:center;font-weight:700}
+.tot{display:grid;gap:6px;margin-top:12px}
+.tt{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:10px 12px;border:2px solid transparent}
+.tt.best{border-color:var(--g);background:var(--g2)}.tt i{width:10px;height:10px;border-radius:50%}
+.tt b{margin-left:auto;font-size:17px}.tt small{color:var(--mut);font-size:12px}
+.mix{background:var(--y);border-radius:14px;padding:12px;margin-top:12px;font-size:14px}.mix b{font-size:20px}
+footer{background:var(--n);color:#cfd8ea;font-size:13px;padding:22px 0 90px}footer b{color:#fff}
+footer details{margin-top:10px}footer pre{white-space:pre-wrap;font-size:11.5px}
+@media(max-width:560px){.logo{font-size:28px}.pill{min-width:calc(33.3% - 4px);flex:1}.rk{grid-template-columns:20px 78px 1fr auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div class="logo">Ofertas del Valle<small>Comparador de precios de supermercados · Neuquén y Alto Valle</small></div>
+    <div class="upd">Actualizado<b id="fecha"></b></div>
+  </div>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<main class="wrap">
+  <div class="grid2">
+    <section>
+      <h2>¿Quién está más barato hoy? <span>en promedio</span></h2>
+      <div class="box"><div class="rank" id="rank"></div>
+        <div class="note">Cuánto más caro está cada súper, en promedio, comparado con el más barato de cada producto (0% = siempre el más barato). Se cuentan los productos que tienen al menos 3 súpers.</div>
+      </div>
+    </section>
+    <section>
+      <h2>Destacados</h2>
+      <div class="box">
+        <div class="tabs" id="dtabs">
+          <button class="tab on" data-k="gap">Mayor ahorro</button>
+          <button class="tab" data-k="off">Más descuento</button>
+          <button class="tab" data-k="down">Bajaron</button>
+        </div>
+        <div class="dest" id="dest"></div>
+      </div>
+    </section>
+  </div>
+
+  <h2 id="lista">Todos los precios <span id="cnt"></span></h2>
+  <div class="bar-tools">
+    <div class="search">
+      <input id="q" type="search" placeholder="Buscar: yerba, coca, aceite…" autocomplete="off">
+      <select id="ord" aria-label="Ordenar">
+        <option value="cat">Por categoría</option>
+        <option value="gap">Mayor ahorro</option>
+        <option value="az">A → Z</option>
+        <option value="price">Más baratos</option>
+      </select>
+    </div>
+    <div class="chips" id="cats"></div>
+    <div class="chips" id="stores"></div>
+  </div>
+  <div class="list" id="list"></div>
+</main>
+
+<button class="fab" id="fab">🛒 Mi changuito <b id="fabn">0</b></button>
+<div class="drawer" id="drawer"><div class="bk" data-close></div>
+  <div class="panel">
+    <h3>Mi changuito <button data-close aria-label="Cerrar">✕</button></h3>
+    <div class="note" style="margin:0 0 6px">Agregá productos con el <b>+</b> y te digo en qué súper te sale más barata la compra entera.</div>
+    <div id="cart"></div>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <b>Cómo funciona:</b> todos los días se consultan las tiendas online de cada supermercado y se compara el mismo producto (misma marca y tamaño).
+  Los precios de <b>La Anónima</b> son de su sucursal online de Neuquén. Los de <b>Carrefour, ChangoMás, Jumbo, Vea y Disco</b> son de sus tiendas online nacionales y pueden variar en las sucursales del Valle.
+  No incluyen descuentos con tarjeta o billeteras. Tocá un precio para ver el producto en la web del súper.
+  <div id="errs"></div>
+</div></footer>
+
+<script>
+const D = /*DATOS*/null;
+const COL = {"La Anónima":"#2a5bd7","Carrefour":"#0ea5e9","ChangoMás":"#16a34a","Jumbo":"#84cc16","Vea":"#dc2626","Disco":"#db2777"};
+const $ = s => document.querySelector(s);
+const money = v => "$" + Math.round(v).toLocaleString("es-AR");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fold = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch (e) { return d } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} } };
+
+const T = D.tiendas, P = D.productos;
+P.forEach((p, i) => {
+  p.i = i;
+  const v = Object.entries(p.s).map(([t, r]) => [t, r.p]).sort((a, b) => a[1] - b[1]);
+  p.min = v.length ? v[0][1] : null; p.max = v.length ? v[v.length - 1][1] : null;
+  p.best = v.length ? v[0][0] : null; p.n_s = v.length;
+  p.gap = v.length > 1 ? p.max - p.min : 0; p.gapPct = v.length > 1 ? (p.max - p.min) / p.max : 0;
+});
+const cats = [...new Set(P.map(p => p.c))];
+let st = { q: "", cat: "Todas", ord: "cat", hidden: new Set(store.get("odv_hidden", [])), dest: "gap" };
+let cart = store.get("odv_cart", {});
+
+// ---- encabezado
+const d = new Date(D.fecha + "T12:00:00");
+$("#fecha").textContent = d.toLocaleDateString("es-AR", { weekday: "short", day: "numeric", month: "numeric" }) + " · " + D.hora;
+const nPrecios = P.reduce((a, p) => a + p.n_s, 0);
+$("#stats").innerHTML = [[P.length, "productos"], [T.length, "supermercados"], [nPrecios.toLocaleString("es-AR"), "precios comparados"],
+  [P.filter(p => Object.values(p.s).some(r => r.l > r.p * 1.01)).length, "con descuento"]]
+  .map(([a, b]) => `<div class="stat"><b>${a}</b>${b}</div>`).join("");
+
+// ---- ranking
+function ranking() {
+  const acc = {}; T.forEach(t => acc[t] = { s: 0, n: 0, w: 0 });
+  P.filter(p => p.n_s >= 3).forEach(p => Object.entries(p.s).forEach(([t, r]) => {
+    acc[t].s += r.p / p.min - 1; acc[t].n++; if (t === p.best) acc[t].w++;
+  }));
+  const rows = T.filter(t => acc[t].n >= 5).map(t => ({ t, v: acc[t].s / acc[t].n, n: acc[t].n, w: acc[t].w })).sort((a, b) => a.v - b.v);
+  const mx = Math.max(...rows.map(r => r.v), 0.01);
+  $("#rank").innerHTML = rows.map((r, i) => `<div class="rk"><span class="pos">${i + 1}</span><b>${esc(r.t)}</b>
+    <div class="bar"><i style="width:${Math.max(4, r.v / mx * 100)}%;background:${COL[r.t]}"></i></div>
+    <span class="v">+${(r.v * 100).toFixed(1)}% <small>· ${r.w} más barato</small></span></div>`).join("") || '<div class="note">Sin datos suficientes.</div>';
+}
+
+// ---- destacados
+function destacados() {
+  let items = [];
+  if (st.dest === "gap") items = P.filter(p => p.n_s >= 3 && p.gapPct < 0.7).sort((a, b) => b.gapPct - a.gapPct).slice(0, 8)
+    .map(p => ({ p, big: "-" + Math.round(p.gapPct * 100) + "%", sm: `${money(p.min)} en ${p.best} vs ${money(p.max)}` }));
+  if (st.dest === "off") { P.forEach(p => Object.entries(p.s).forEach(([t, r]) => { if (r.l > r.p * 1.01) items.push({ p, t, r, o: 1 - r.p / r.l }) }));
+    items = items.sort((a, b) => b.o - a.o).slice(0, 8).map(x => ({ p: x.p, big: "-" + Math.round(x.o * 100) + "%", sm: `${money(x.r.p)} en ${x.t} (antes ${money(x.r.l)})` })); }
+  if (st.dest === "down") { P.forEach(p => Object.entries(p.s).forEach(([t, r]) => { if (r.a && r.p < r.a * 0.99) items.push({ p, t, r, o: 1 - r.p / r.a }) }));
+    items = items.sort((a, b) => b.o - a.o).slice(0, 8).map(x => ({ p: x.p, big: "↓" + Math.round(x.o * 100) + "%", sm: `${x.t}: ${money(x.r.a)} → ${money(x.r.p)}` })); }
+  $("#dest").innerHTML = items.map(x => `<div class="dc" data-go="${x.p.i}"><span class="pn">${esc(x.p.n)}</span><span class="big">${x.big}</span><span class="sm">${esc(x.sm)}</span></div>`).join("")
+    || `<div class="note">${st.dest === "down" ? "Todavía no hay precios de días anteriores para comparar. Volvé mañana." : "Sin datos."}</div>`;
+}
+
+// ---- filtros
+function chips() {
+  $("#cats").innerHTML = ["Todas", ...cats].map(c => `<button class="chip ${st.cat === c ? "on" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  $("#stores").innerHTML = T.map(t => `<button class="chip st ${st.hidden.has(t) ? "off" : ""}" data-st="${esc(t)}"><i style="background:${COL[t]}"></i>${esc(t)}</button>`).join("");
+}
+
+function pills(p) {
+  const vis = T.filter(t => !st.hidden.has(t));
+  const have = vis.filter(t => p.s[t]).sort((a, b) => p.s[a].p - p.s[b].p);
+  const mn = have.length ? p.s[have[0]].p : null;
+  return have.map(t => {
+    const r = p.s[t], off = r.l > r.p * 1.01 ? Math.round((1 - r.p / r.l) * 100) : 0;
+    const tr = r.a ? (r.p < r.a * 0.99 ? '<span class="tr dn">↓ bajó</span>' : r.p > r.a * 1.01 ? '<span class="tr up">↑ subió</span>' : "") : "";
+    return `<a class="pill ${r.p === mn && have.length > 1 ? "best" : ""}" href="${esc(r.u)}" target="_blank" rel="noopener" title="${esc(r.n)}">
+      ${off ? `<span class="tag">-${off}%</span>` : ""}<span class="sn"><i style="background:${COL[t]}"></i>${esc(t)}</span>
+      <span class="pp">${money(r.p)}</span>${tr}</a>`;
+  }).join("") + vis.filter(t => !p.s[t]).map(t => `<span class="pill na"><span class="sn"><i style="background:${COL[t]}"></i>${esc(t)}</span><span class="pp">No está</span></span>`).join("");
+}
+
+function render() {
+  const q = fold(st.q.trim());
+  let ps = P.filter(p => (st.cat === "Todas" || p.c === st.cat) && (!q || q.split(/\s+/).every(w => fold(p.n + " " + p.c).includes(w))));
+  if (st.ord === "gap") ps.sort((a, b) => b.gapPct - a.gapPct);
+  if (st.ord === "az") ps.sort((a, b) => a.n.localeCompare(b.n, "es"));
+  if (st.ord === "price") ps.sort((a, b) => (a.min ?? 1e12) - (b.min ?? 1e12));
+  $("#cnt").textContent = `· ${ps.length} productos`;
+  let html = "", lastCat = null;
+  for (const p of ps) {
+    if (st.ord === "cat" && p.c !== lastCat) { html += `<div class="cat-h">${esc(p.c)}</div>`; lastCat = p.c; }
+    const inC = cart[p.i];
+    html += `<article class="pr" id="p${p.i}"><div><div class="nm">${esc(p.n)}</div><div class="ct">${esc(p.c)}${p.n_s ? ` · en ${p.n_s} súper${p.n_s > 1 ? "s" : ""}` : ""}</div></div>
+      <div class="side">${p.gap > 0 ? `<div class="save">ahorrás<b>${money(p.gap)}</b>-${Math.round(p.gapPct * 100)}%</div>` : ""}
+      <button class="add ${inC ? "in" : ""}" data-add="${p.i}" aria-label="Agregar al changuito">${inC ? "✓" : "+"}</button></div>
+      <div class="pills">${pills(p)}</div></article>`;
+  }
+  $("#list").innerHTML = html || '<div class="empty">No encontré nada con esa búsqueda.</div>';
+}
+
+// ---- changuito
+function renderCart() {
+  const ids = Object.keys(cart).map(Number).filter(i => P[i]);
+  $("#fabn").textContent = ids.reduce((a, i) => a + cart[i], 0);
+  if (!ids.length) { $("#cart").innerHTML = '<div class="empty">Tu changuito está vacío.</div>'; return; }
+  let h = ids.map(i => `<div class="ci"><span class="cn">${esc(P[i].n)}</span><button data-q="${i}" data-d="-1">−</button><span class="q">${cart[i]}</span><button data-q="${i}" data-d="1">+</button></div>`).join("");
+  const tot = T.map(t => { let s = 0, miss = 0; ids.forEach(i => { const r = P[i].s[t]; r ? s += r.p * cart[i] : miss++ }); return { t, s, miss } });
+  const full = tot.filter(x => !x.miss).sort((a, b) => a.s - b.s), part = tot.filter(x => x.miss).sort((a, b) => a.miss - b.miss || a.s - b.s);
+  h += '<div class="tot">' + [...full, ...part].map((x, k) => `<div class="tt ${k === 0 && !x.miss ? "best" : ""}"><i style="background:${COL[x.t]}"></i>
+    <span><b style="font-size:15px">${esc(x.t)}</b><br><small>${x.miss ? (x.miss > 1 ? `le faltan ${x.miss} productos` : "le falta 1 producto") : k === 0 ? "la compra entera más barata" : "tiene todo"}</small></span><b>${x.s ? money(x.s) : "—"}</b></div>`).join("") + "</div>";
+  let mix = 0, plan = {}; ids.forEach(i => { const p = P[i]; if (p.best) { mix += p.min * cart[i]; (plan[p.best] = plan[p.best] || []).push(p.n) } });
+  if (Object.keys(plan).length > 1) h += `<div class="mix">Si comprás cada cosa donde está más barata gastás <b>${money(mix)}</b>${full.length ? ` (ahorrás ${money(full[0].s - mix)} contra ${esc(full[0].t)})` : ""}.<br><small>${Object.entries(plan).map(([t, ns]) => `<b style="font-size:13px">${esc(t)}:</b> ${ns.map(esc).join(", ")}`).join("<br>")}</small></div>`;
+  h += '<p style="text-align:center"><button class="chip" id="clear">Vaciar changuito</button></p>';
+  $("#cart").innerHTML = h;
+}
+function saveCart() { store.set("odv_cart", cart); renderCart(); }
+
+// ---- eventos
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-cat],[data-st],[data-add],[data-go],[data-q],[data-close],#fab,#clear,.tab");
+  if (!b) return;
+  if (b.dataset.cat) { st.cat = b.dataset.cat; chips(); render(); }
+  else if (b.dataset.st) { const t = b.dataset.st; st.hidden.has(t) ? st.hidden.delete(t) : st.hidden.add(t); store.set("odv_hidden", [...st.hidden]); chips(); render(); }
+  else if (b.dataset.add) { const i = +b.dataset.add; cart[i] ? delete cart[i] : cart[i] = 1; saveCart(); render(); }
+  else if (b.dataset.go) { st.q = ""; $("#q").value = ""; st.cat = "Todas"; chips(); render(); const el = $("#p" + b.dataset.go); el.scrollIntoView({ block: "center" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1500); }
+  else if (b.dataset.q) { const i = +b.dataset.q; cart[i] = (cart[i] || 0) + +b.dataset.d; if (cart[i] <= 0) delete cart[i]; saveCart(); render(); }
+  else if (b.classList.contains("tab")) { st.dest = b.dataset.k; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b)); destacados(); }
+  else if (b.id === "fab") $("#drawer").classList.add("on");
+  else if (b.id === "clear") { cart = {}; saveCart(); render(); }
+  else if ("close" in b.dataset) $("#drawer").classList.remove("on");
+});
+$("#q").addEventListener("input", e => { st.q = e.target.value; render(); });
+$("#ord").addEventListener("change", e => { st.ord = e.target.value; render(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#drawer").classList.remove("on"); });
+
+if (D.errores && D.errores.length) $("#errs").innerHTML = `<details><summary>Avisos técnicos de esta actualización (${D.errores.length})</summary><pre>${esc(D.errores.join("\n"))}</pre></details>`;
+ranking(); destacados(); chips(); render(); renderCart();
+</script>
+</body>
+</html>
